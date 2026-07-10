@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTU Store & CENTREC - Đại học Cần Thơ</title>
+    <style>
+        :root {
+            --primary-color: #0056b3;
+            --secondary-color: #ffc107;
+            --dark-color: #212529;
+            --light-color: #f8f9fa;
+            --white: #ffffff;
+            --gray: #6c757d;
+            --border-color: #e9ecef;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-area h1 {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo-area p {
+            font-size: 12px;
+            color: var(--secondary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            font-size: 15px;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #004085 0%, #007bff 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .hero h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto 25px auto;
+            color: #e2e8f0;
+        }
+
+        .badge-slogan {
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 10px;
+            color: var(--primary-color);
+            font-size: 28px;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .grid-products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .product-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        .product-tag {
+            align-self: flex-start;
+            background-color: #e7f1ff;
+            color: var(--primary-color);
+            font-size: 12px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .product-name {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        .product-price {
+            font-size: 18px;
+            color: #dc3545;
+            font-weight: 700;
+            margin-top: auto;
+        }
+
+        .grid-two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-two-columns {
+                grid-template-columns: 1fr;
+            }
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        .info-box {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .info-box h3 {
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            font-size: 22px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .info-box ul {
+            list-style-type: none;
+        }
+
+        .info-box ul li {
+            margin-bottom: 12px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .info-box ul li::before {
+            content: "•";
+            color: var(--secondary-color);
+            font-weight: bold;
+            font-size: 20px;
+            position: absolute;
+            left: 0;
+            top: -2px;
+        }
+
+        .course-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .course-item {
+            background-color: #f1f3f5;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .course-time {
+            font-size: 12px;
+            color: var(--gray);
+            font-weight: 600;
+        }
+
+        .course-name {
+            font-weight: bold;
+            color: var(--dark-color);
+        }
+
+        footer {
+            background-color: var(--dark-color);
+            color: #adb5bd;
+            padding: 40px 20px;
+            margin-top: 60px;
+            font-size: 14px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            margin-bottom: 20px;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-col p, .footer-col li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            max-width: 1200px;
+            margin: 30px auto 0 auto;
+            padding-top: 20px;
+            border-top: 1px solid #343a40;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo-area">
+                <h1>CTU STORE</h1>
+                <p>Trung tâm Đào tạo, Nghiên cứu và Tư vấn Kinh tế (CENTREC)</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#products">Sản phẩm độc quyền</a></li>
+                    <li><a href="#courses">Khóa đào tạo ngắn hạn</a></li>
+                    <li><a href="#about">Giới thiệu CENTREC</a></li>
+                    <li><a href="#contact">Liên hệ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <span class="badge-slogan">CARRY THE CTU SPIRIT EVERY DAY</span>
+        <h2>Mang Tinh Thần Đại Học Cần Thơ Đồng Hành Cùng Bạn Mỗi Ngày</h2>
+        <p>Cửa hàng chính thức phân phối sản phẩm quà lưu niệm, quà tặng và các sản phẩm chính hãng mang thương hiệu Đại học Cần Thơ.</p>
+    </section>
+
+    <div class="container" id="products">
+        <h2 class="section-title">Danh Mục Sản Phẩm CTU Chính Hãng</h2>
+        
+        <div class="grid-products">
+            <!-- Thời trang -->
+            <div class="product-card">
+                <span class="product-tag">Thời trang cao cấp</span>
+                <div class="product-name">Sơ mi Nữ tay dài - Cao cấp</div>
+                <div class="product-price">700.000đ</div>
+            </div>
+            <div class="product-card">
+                <span class="product-tag">Thời trang nam</span>
+                <div class="product-name">Sơ mi Nam tay dài - Cao cấp</div>
+                <div class="product-price">800.000đ</div>
+            </div>
+            <div class="product-card">
+                <span class="product-tag">Thời trang nam</span>
+                <div class="product-name">Sơ mi Nam tay ngắn</div>
+                <div class="product-price">750.000đ</div>
+            </div>
+            <div class="product-card">
+                <span class="product-tag">Thời trang nữ</span>
+                <div class="product-name">Sơ mi Nữ tay ngắn</div>
+                <div class="product-price">650.000đ</div>
+            </div>
+            <div class="product-card">
+                <span class="product-tag">Thời trang nam</span>
+                <div class="product-name">Sơ mi Nam tay dài</div>
+                <div class="product-price">500.000đ</div>
+            </div>
+            <div class="product-card">
+                <span class="product-tag">Thời trang nữ</span>
+                <div class="product-name">Sơ mi Nữ tay dài</div>
+                <div class="product-price">500.000đ</div>
+            </div>
+            <div class="product-card">
+                <span class="product-tag">Thời trang</span>
+                <div class="product-name">Áo khoác CTU</div>
+                <div class="product-price">400.000đ</div>
+            </div>
+            <div class="product-card">
+                <span class="product-tag">Phụ kiện nam</span>
+                <div class="product-name">Cà vạt nam</div>
+                <div class="product-price">400.000đ</div>
+            </div>
+            <div class="product-card">
+                <span class="product-tag">Phụ kiện nữ</span>
+                <div class="product-name">Nơ nữ</div>
+                <div class="product-price">400.000đ</div>
+            </div>
+            <div class="product-card">
+                <span class="product-tag">Y tế / Học đường</span>
+                <div class="product-name">Áo Blouse nam</div>
+                <div class="product-price">280.000đ</div>
+            </div>
+            <div class="product-card">
+                <span class="product-tag">Y tế / Học đường</span>
+                <div class="product-name">Áo Blouse nữ</div>
+                <div class="product-price">280.000đ</div>
+            </div>
+
+            <!-- Quà tặng và Vật phẩm lưu niệm -->
+            <div class="product-card">
+                <span class="product-tag">Vật phẩm lưu niệm</span>
+                <div class="product-name">Balo CTU</div>
+                <div class="product-price">350.000đ</div>
+            </div>
+            <div class="product-card">
+                <span class="product-tag">Đồ gia dụng</span>
+                <div class="product-name">Ly giữ nhiệt thương hiệu CTU</div>
+                <div class="product-price">279.000đ</div>
+            </div>
+            <div class="product-card">
+                <span class="product-tag">Phụ kiện</span>
+                <div class="product-name">Đồng hồ CTU</div>
+                <div class="product-price">250.000đ</div>
+            </div>
+            <div class="product-card">
+                <span class="product-tag">Vật phẩm lưu niệm</span>
+                <div class="product-name">Dù che nắng mưa</div>
+                <div class="product-price">180.000đ</div>
+            </div>
+            <div class="product-card">
+                <span class="product-tag">Quà tặng dễ thương</span>
+                <div class="product-name">Gấu bông CTU</div>
+                <div class="product-price">150.000đ</div>
+            </div>
+            <div class="product-card">
+                <span class="product-tag">Tiện ích</span>
+                <div class="product-name">Nón bảo hiểm an toàn</div>
+                <div class="product-price">150.000đ</div>
+            </div>
+            <div class="product-card">
+                <span class="product-tag">Tiện ích du lịch</span>
+                <div class="product-name">Gối chữ U êm ái</div>
+                <div class="product-price">120.000đ</div>
+            </div>
+            <div class="product-card">
+                <span class="product-tag">Đồ gia dụng</span>
+                <div class="product-name">Ly sứ in logo thương hiệu</div>
+                <div class="product-price">100.000đ</div>
+            </div>
+            <div class="product-card">
+                <span class="product-tag">Phụ kiện</span>
+                <div class="product-name">Nón lưỡi trai năng động</div>
+                <div class="product-price">49.000đ</div>
+            </div>
+            <div class="product-card">
+                <span class="product-tag">Văn phòng phẩm</span>
+                <div class="product-name">Dây đeo thẻ CTU</div>
+                <div class="product-price">35.000đ</div>
+            </div>
+            <div class="product-card">
+                <span class="product-tag">Thân thiện môi trường</span>
+                <div class="product-name">Túi vải không dệt</div>
+                <div class="product-price">19.000đ</div>
+            </div>
+        </div>
+
+        <div class="grid-two-columns">
+            <div class="info-box" id="courses">
+                <h3>📌 Khai Giảng Các Khóa Đào Tạo Ngắn Hạn (06-07/2026)</h3>
+                <div class="course-list">
+                    <div class="course-item">
+                        <span class="course-time">Lịch học buổi tối - Từ 15/06</span>
+                        <div class="course-name">Kế toán trưởng doanh nghiệp | Digital Marketing</div>
+                    </div>
+                    <div class="course-item">
+                        <span class="course-time">Lịch học buổi tối - Từ 29/06</span>
+                        <div class="course-name">Content Marketing | Phân tích dữ liệu bằng SPSS | Kế toán căn bản</div>
+                    </div>
+                    <div class="course-item">
+                        <span class="course-time">Lịch học buổi tối - Từ 13/07</span>
+                        <div class="course-name">Thực hành Khai báo thuế | Thực hành kế toán Hộ kinh doanh | Thực hành kế toán doanh nghiệp</div>
+                    </div>
+                    <div class="course-item">
+                        <span class="course-time">Lịch học cuối tuần</span>
+                        <div class="course-name">Chuyên viên xuất nhập khẩu | Bồi dưỡng tiêu chuẩn chức danh viên chức KT | Xử lý số liệu trên STATA | Phân tích & đầu tư chứng khoán | Logistics cơ bản | Chứng chỉ Nghiệp vụ Thẩm định giá DN/TS | Quản lý hành chính – nhân sự | Kế toán trưởng Nhà nước | Nghiệp vụ ngân hàng</div>
+                    </div>
+                </div>
+                <p style="margin-top:15px; font-size:14px; color: var(--gray);">* Giảng viên thực chiến, cấp chứng chỉ quốc gia, lịch học linh hoạt.</p>
+            </div>
+
+            <div class="info-box" id="about">
+                <h3>🏛 Về CENTREC</h3>
+                <p style="margin-bottom:15px;">Trung tâm Đào tạo, Nghiên cứu và Tư vấn Kinh tế (CENTREC) là đơn vị trực thuộc Trường Đại học Cần Thơ. Với gần 20 năm hoạt động, CENTREC khẳng định uy tín hàng đầu trong đào tạo, nghiên cứu và tư vấn kinh tế - xã hội, quản trị kinh doanh.</p>
+                <h4>Thế mạnh nổi bật:</h4>
+                <ul style="margin-top:10px;">
+                    <li>Đội ngũ giảng viên trình độ sâu từ Đại học Cần Thơ, đào tạo chủ yếu từ nước ngoài.</li>
+                    <li>Sự gắn kết chặt chẽ giữa lý thuyết chuyên sâu và thực tiễn ứng dụng cao.</li>
+                    <li>Chuyên thiết kế các khóa đào tạo theo nhu cầu doanh nghiệp và cá nhân.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4>CTU STORE</h4>
+                <p>📍 <strong>Địa chỉ:</strong> Tầng trệt Thư viện Đại học Cần Thơ, Khu II, đường 3/2, P. Ninh Kiều, TP Cần Thơ.</p>
+                <p>⏰ <strong>Thời gian hoạt động:</strong> Thứ Hai – Thứ Sáu<br>Sáng: 8:00 - 11:30 | Chiều: 13:30 - 17:00</p>
+            </div>
+            <div class="footer-col">
+                <h4>VĂN PHÒNG CENTREC</h4>
+                <p>📍 <strong>Địa chỉ:</strong> Trường Kinh tế, Khu II, Đại học Cần Thơ, Đường 3/2, P. Xuân Khánh, Q. Ninh Kiều, TP. Cần Thơ.</p>
+                <p>📧 <strong>Email:</strong> Centrec@ctu.edu.vn</p>
+            </div>
+            <div class="footer-col">
+                <h4>LIÊN HỆ & ĐẶT HÀNG</h4>
+                <p>📞 <strong>Hotline cửa hàng:</strong> 02923 840 254 - 0837 340 452</p>
+                <p>📞 <strong>Hotline tư vấn khóa học:</strong> 0948 840 254 (Ms Loan) - 0987 968370 (Ms Ngoan) - 083 7340452 (Ms Thoại Anh)</p>
+                <p>🌐 <strong>Website chính thức:</strong> <a href="http://centrec.ctu.edu.vn/" target="_blank">centrec.ctu.edu.vn</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 CTU Store & CENTREC - Đại học Cần Thơ. Đã đăng ký bản quyền. Tự hào CTU - Gắn kết mỗi ngày!</p>
+        </div>
+    </footer>
+
+</body>
+</html>
